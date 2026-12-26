@@ -13,7 +13,7 @@
 <body>
 <header class="site-header"><div class="wrap">
 <a class="logo" href="../index.html">Tiffany Zheng</a>
-<nav class="nav" aria-label="Main"><a href="../index.html#work" aria-current="page">Work</a><a href="../art.html">Art</a><a href="../about.html">About</a><a href="../resume.pdf">Resume</a></nav>
+<nav class="nav" aria-label="Main"><a href="../index.html">About</a><a href="../work.html" aria-current="page">Work</a></nav>
 </div></header>
 <main>
 <div class="wrap narrow">
@@ -54,9 +54,9 @@
 <p>The image never leaves the browser. The tool shrinks the photo, groups its pixels into six main colors with k-means clustering, and checks every pair of colors against the WCAG contrast ratio: 4.5 for body text and 3 for large headings.</p>
 
 <h3>Example: the colors of this site</h3>
-<p>I ran my painting <a href="../art.html">Window light</a> through the tool. These are the six colors it found, largest share first:</p>
-<div class="swatches" role="img" aria-label="Six swatches: sage grey, deep brown, dark umber, sand, olive grey and clay"><div style="background:#cfd4cf;color:#1f140a">#cfd4cf</div><div style="background:#1f140a;color:#f6f4ef">#1f140a</div><div style="background:#353125;color:#f6f4ef">#353125</div><div style="background:#d0b395;color:#1f140a">#d0b395</div><div style="background:#505546;color:#f6f4ef">#505546</div><div style="background:#96826e;color:#1f140a">#96826e</div></div>
-<p>The darkest brown on the sage grey scores 12 to 1, well past the 4.5 needed for body text, so I used that brown for the text on this site. Sand with olive only reaches about 3.9, so the tool marks it as safe for large headings only.</p>
+<p>I wanted this site to feel calm, so I tried two of my softest paintings. <em>Flower crown</em> gave a lovely set of peach and pale blue colors, but the tool showed that no pair was readable as text: the best pair scored only 2.6 to 1. <a href="../work.html#digital">Moon festival</a> passed, so I used it. These are the six colors the tool found, largest share first:</p>
+<div class="swatches" role="img" aria-label="Six swatches: navy, mauve, dusty pink, grey, slate and mist"><div style="background:#364064;color:#f4f3f6">#364064</div><div style="background:#a58da2;color:#1f1f2e">#a58da2</div><div style="background:#d5a5a8;color:#1f1f2e">#d5a5a8</div><div style="background:#7e7c86;color:#f4f3f6">#7e7c86</div><div style="background:#5b5d6a;color:#f4f3f6">#5b5d6a</div><div style="background:#c9ced2;color:#1f1f2e">#c9ced2</div></div>
+<p>Navy on the light mist color scores 6.4 to 1, past the 4.5 needed for body text, so navy is the text color here. Slate on mist reaches 4.1, which the tool marks as safe for large headings only.</p>
 
 <h2>Testing</h2>
 <div class="todo">2 people tried the live tool. What confused them, and what you changed.</div>
@@ -69,11 +69,11 @@
 </ul>
 <p><span class="todo">add links to the live tool and its GitHub repo</span></p>
 </section>
-<nav class="next-prev"><a href="book-tracker.html">&larr; Book Tracker</a><a href="../art.html">Art &rarr;</a></nav>
+<nav class="next-prev"><a href="book-tracker.html">&larr; Book Tracker</a><a href="../work.html">All work &rarr;</a></nav>
 </div>
 </main>
 <footer><div class="wrap">
-<p>Designed and built by Tiffany Zheng. The colors on this site come from my painting <a href="../art.html">Window light</a>, picked with my own <a href="../work/palette.html">palette tool</a>.</p>
+<p>Designed and built by Tiffany Zheng. Color scheme for website picked using my <a href="../work/palette.html">palette tool project</a>.</p>
 </div></footer>
 </body>
 </html>
