@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette from a painting · Tiffany Zheng</title>
+<meta name="description" content="A tool that turns a painting into a web color palette with readable text pairs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html">Tiffany Zheng</a>
+<nav class="nav" aria-label="Main"><a href="../index.html">About</a><a href="../work.html" aria-current="page">Work</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow">
+<section class="case-hero">
+<h1>Palette from a painting: turning artwork into usable web colors</h1>
+<p class="lede">A tool that pulls a color palette from a photo of a painting and shows which colors are readable together, so an artist can take it straight into a website.</p>
+<div class="facts">
+<div><span>Role</span>Solo designer and developer</div>
+<div><span>Timeline</span>Dec 2026</div>
+<div><span>Tools</span>Figma, React, Vite, browser canvas, WCAG contrast math, Vercel</div>
+</div>
+<div class="shot">Screenshot: the palette result screen with one of my paintings (images/work/palette-cover.png)</div>
+</section>
+<section class="case-body">
+<h2>The problem</h2>
+<p>As a painter and illustrator, I often want to reuse the colors from a piece in digital work.</p>
+<div class="todo">From your chats: how artists and designers do this today, for example eyedropping colors one by one in Photoshop or Procreate, and whether they know which colors are readable together.</div>
+<p><strong>Problem statement:</strong> <span class="todo">Artists who ___ need a way to ___ so that ___.</span></p>
+
+<h2>Research</h2>
+<p>I talked to <span class="todo">N</span> people about how they choose and reuse colors.</p>
+<blockquote class="todo">Quote 1</blockquote>
+<blockquote class="todo">Quote 2</blockquote>
+<div class="todo">What I took away: 2 or 3 insights, for example "people pick colors they love that turn out unreadable as text".</div>
+
+<h2>Design</h2>
+<p>Five screens: upload, loading, palette, edit and export.</p>
+<div class="shot">Wireframes of the five screens, exported from Figma (images/work/palette-wireframes.png)</div>
+<h3>Key decisions</h3>
+<ol>
+<li><strong>Readable pairs on the result screen.</strong> Instead of only showing swatches, the tool shows which color pairs are readable as text under the WCAG contrast standard, so the palette is ready for a website.</li>
+<li><strong>Lock and reshuffle.</strong> People can keep the colors they love and regenerate the rest.</li>
+<li><strong>Copy as CSS or Tailwind.</strong> The palette goes straight into code, with no retyping of color codes.</li>
+<li><span class="todo">One change you made after someone tried it.</span></li>
+</ol>
+
+<h2>How it works</h2>
+<p>The image never leaves the browser. The tool shrinks the photo, groups its pixels into six main colors with k-means clustering, and checks every pair of colors against the WCAG contrast ratio: 4.5 for body text and 3 for large headings.</p>
+
+<h3>Example: the colors of this site</h3>
+<p>I wanted this site to feel calm, so I tried two of my softest paintings. <em>Flower crown</em> gave a lovely set of peach and pale blue colors, but the tool showed that no pair was readable as text: the best pair scored only 2.6 to 1. <a href="../work.html#digital">Moon festival</a> passed, so I used it. These are the six colors the tool found, largest share first:</p>
+<div class="swatches" role="img" aria-label="Six swatches: navy, mauve, dusty pink, grey, slate and mist"><div style="background:#364064;color:#f4f3f6">#364064</div><div style="background:#a58da2;color:#1f1f2e">#a58da2</div><div style="background:#d5a5a8;color:#1f1f2e">#d5a5a8</div><div style="background:#7e7c86;color:#f4f3f6">#7e7c86</div><div style="background:#5b5d6a;color:#f4f3f6">#5b5d6a</div><div style="background:#c9ced2;color:#1f1f2e">#c9ced2</div></div>
+<p>Navy on the light mist color scores 6.4 to 1, past the 4.5 needed for body text, so navy is the text color here. Slate on mist reaches 4.1, which the tool marks as safe for large headings only.</p>
+
+<h2>Testing</h2>
+<div class="todo">2 people tried the live tool. What confused them, and what you changed.</div>
+
+<h2>What's next</h2>
+<ul>
+<li>Save palettes to an account.</li>
+<li>Suggest a lighter or darker version of a color when a pair fails the contrast check.</li>
+<li>Export swatches for Procreate.</li>
+</ul>
+<p><span class="todo">add links to the live tool and its GitHub repo</span></p>
+</section>
+<nav class="next-prev"><a href="book-tracker.html">&larr; Book Tracker</a><a href="../work.html">All work &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Designed and built by Tiffany Zheng. Color scheme for website picked using my <a href="../work/palette.html">palette tool project</a>.</p>
+</div></footer>
+</body>
+</html>

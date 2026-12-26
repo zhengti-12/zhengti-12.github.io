@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Tracker case study · Tiffany Zheng</title>
+<meta name="description" content="How I redesigned a reading log around what readers said was hard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../index.html">Tiffany Zheng</a>
+<nav class="nav" aria-label="Main"><a href="../index.html">About</a><a href="../work.html" aria-current="page">Work</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow">
+<section class="case-hero">
+<h1>Book Tracker: helping readers remember what they read</h1>
+<p class="lede">I redesigned my reading log around what readers said was hard. Logging books wasn't the problem; remembering why a book mattered was.</p>
+<div class="facts">
+<div><span>Role</span>Solo designer and developer</div>
+<div><span>Timeline</span>First version Sep 2026, redesign Dec 2026</div>
+<div><span>Tools</span>Figma, React, Tailwind CSS, Firebase, Open Library API, Vercel</div>
+</div>
+<div class="todo">Before this goes live, keep only the changes you've actually shipped. Anything not built yet can move to "What's next".</div>
+<div class="shot">Screenshot: the redesigned library screen with book covers (images/work/book-tracker-cover.png)</div>
+</section>
+<section class="case-body">
+<h2>The problem</h2>
+<p>My first version of Book Tracker was a simple log: type a title, pick one of six genres, add a date. When I talked to readers, I learned that logging wasn't the hard part.</p>
+<div class="todo">Add the pattern you heard, for example "people forget why they liked a book" or "they don't know what to read next".</div>
+<p><strong>Problem statement:</strong> <span class="todo">Readers who ___ need a way to ___ so that ___.</span></p>
+
+<h2>Research</h2>
+<ul>
+<li><strong>Reader chats:</strong> I talked to <span class="todo">N</span> readers for 15 minutes each about how they pick, track and remember books.</li>
+<li><strong>Other apps:</strong> I looked at Goodreads and StoryGraph. <span class="todo">one thing each does well, and what felt like too much</span></li>
+</ul>
+<blockquote class="todo">Quote 1 from a reader</blockquote>
+<blockquote class="todo">Quote 2 from a reader</blockquote>
+<div class="todo">What I took away: 2 or 3 short insights that led to the changes below.</div>
+
+<h2>What I changed and why</h2>
+<ol>
+<li><strong>Book search with covers.</strong> Typing a title and guessing a genre was slow and error-prone, so search now pulls the title, author and cover from Open Library. <span class="todo">what a reader said that pointed here</span></li>
+<li><strong>Reading status, star rating and a one-line note.</strong> Readers wanted to remember why a book mattered, so each book now has want to read, reading or finished, a 1 to 5 rating, and a short note.</li>
+<li><strong>Edit and delete.</strong> The first version could only add books, which meant a typo was permanent.</li>
+<li><strong>Private by default.</strong> The first version filtered each person's books only in the browser, and its database was left in Firebase's test mode, which expired and stopped the app from saving. I wrote security rules so each person can only read and change their own books. <span class="todo">publish the rules in the Firebase console first, or change this line</span></li>
+</ol>
+<div class="shot">Before: the original log screen (images/work/book-tracker-before.png)</div>
+<div class="shot">After: logging a book with search results (images/work/book-tracker-search.png)</div>
+
+<h2>Design process</h2>
+<p>I sketched wireframes of three screens: log a book, library, and book detail.</p>
+<div class="shot">Wireframes of the three screens, exported from Figma (images/work/book-tracker-wireframes.png)</div>
+<div class="todo">One decision you made between options, for example a table versus a grid of covers, and why.</div>
+
+<h2>Tradeoffs</h2>
+<ul>
+<li>I kept the existing visual style and put my time into the features readers asked about. A full restyle is next.</li>
+<li>I used Open Library because it's free and needs no key, even though its data is less complete than some paid options.</li>
+</ul>
+
+<h2>Results</h2>
+<div class="todo">Time to log a book before and after, from 2 or 3 people trying it, and what testers said or did.</div>
+
+<h2>What's next</h2>
+<ul>
+<li>Recommendations based on each reader's own ratings, instead of one fixed book per genre.</li>
+<li>An illustrated bookshelf that fills in as you read, using my own artwork.</li>
+<li>With more users, I'd track books logged per user each month, the share of new users who log a book on their first visit, and how often people save a recommendation.</li>
+</ul>
+<p><a href="https://github.com/zhengti-12/book-tracker">Code on GitHub</a> · <span class="todo">add the live site link once saving works again</span></p>
+</section>
+<nav class="next-prev"><a href="../work.html">&larr; All work</a><a href="palette.html">Palette from a painting &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Designed and built by Tiffany Zheng. Color scheme for website picked using my <a href="../work/palette.html">palette tool project</a>.</p>
+</div></footer>
+</body>
+</html>
